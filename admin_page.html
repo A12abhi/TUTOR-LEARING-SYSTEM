@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Registration</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 20px;
+            padding: 0;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+        form {
+            margin-bottom: 30px;
+        }
+        .form-container {
+            border: 1px solid #ccc;
+            padding: 20px;
+            max-width: 400px;
+            margin: auto;
+        }
+        .form-container label,
+        .form-container input {
+            display: block;
+            margin-bottom: 10px;
+        }
+        .form-container input[type="submit"] {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 16px;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+        .admin-panel {
+            margin-top: 50px;
+            border: 1px solid #ccc;
+            padding: 20px;
+            display: none; /* Initially hidden */
+        }
+        .admin-panel h2 {
+            text-align: center;
+        }
+        .user-list {
+            margin-top: 20px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            max-width: 600px;
+            margin: auto;
+        }
+        .user-list table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .user-list th, .user-list td {
+            border: 1px solid #ccc;
+            padding: 8px;
+            text-align: left;
+        }
+        .user-list th {
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Course Registration</h2>
+        <div class="form-container" id="registrationFormContainer">
+            <h3>User Registration</h3>
+            <form id="registrationForm" action="#" method="POST">
+                <label for="name">Name:</label>
+                <input type="text" id="name" name="name" required><br><br>
+    
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required><br><br>
+    
+                <label for="course">Select Course:</label>
+                <select id="course" name="course" required>
+                    <option value="">-- Select a course --</option>
+                    <option value="Course A">Course A</option>
+                    <option value="Course B">Course B</option>
+                    <option value="Course C">Course C</option>
+                    <!-- Add more options as needed -->
+                </select><br><br>
+    
+                <input type="submit" value="Register">
+            </form>
+        </div>
+        
+        <!-- Admin Login Section -->
+        <div class="form-container" id="adminLoginContainer">
+            <h3>Admin Login</h3>
+            <form id="adminLoginForm" action="#" method="POST" onsubmit="return validateAdminLogin()">
+                <label for="adminUsername">Username:</label>
+                <input type="text" id="adminUsername" name="adminUsername" required><br><br>
+    
+                <label for="adminPassword">Password:</label>
+                <input type="password" id="adminPassword" name="adminPassword" required><br><br>
+    
+                <input type="submit" value="Login">
+            </form>
+        </div>
+        
+        <!-- Admin Panel -->
+        <div class="admin-panel" id="adminPanel">
+            <h2>Admin Panel - Registered Users</h2>
+            <div class="user-list" id="userList">
+                <!-- User data table will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Simulated registered users data (in a real application, this would be fetched from a server database)
+        var registeredUsers = [];
+
+        // Function to handle user registration
+        document.getElementById('registrationForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            var name = document.getElementById('name').value;
+            var email = document.getElementById('email').value;
+            var course = document.getElementById('course').value;
+
+            // Example: Add the registered user to the list (in a real app, you'd send this data to the server)
+            var newUser = {
+                name: name,
+                email: email,
+                course: course
+            };
+            registeredUsers.push(newUser);
+
+            // Clear form fields after submission
+            document.getElementById('name').value = '';
+            document.getElementById('email').value = '';
+            document.getElementById('course').value = '';
+
+            // Update admin panel with latest user list
+            updateAdminPanel();
+        });
+
+        // Function to validate admin login
+        function validateAdminLogin() {
+            var adminUsername = document.getElementById("adminUsername").value;
+            var adminPassword = document.getElementById("adminPassword").value;
+
+            // Simulated admin authentication (replace with actual authentication logic)
+            if (adminUsername === "admin" && adminPassword === "password") {
+                // Show admin panel and hide login form
+                document.getElementById("adminLoginContainer").style.display = "none";
+                document.getElementById("adminPanel").style.display = "block";
+
+                // Populate user list in admin panel
+                updateAdminPanel();
+
+                return false; // Prevent form submission
+            } else {
+                alert("Invalid admin username or password");
+                return false; // Prevent form submission
+            }
+        }
+
+        // Function to update the user list in the admin panel
+        function updateAdminPanel() {
+            var userListHTML = '<table>';
+            userListHTML += '<tr><th>Name</th><th>Email</th><th>Course</th></tr>';
+
+            for (var i = 0; i < registeredUsers.length; i++) {
+                userListHTML += '<tr>';
+                userListHTML += '<td>' + registeredUsers[i].name + '</td>';
+                userListHTML += '<td>' + registeredUsers[i].email + '</td>';
+                userListHTML += '<td>' + registeredUsers[i].course + '</td>';
+                userListHTML += '</tr>';
+            }
+
+            userListHTML += '</table>';
+            document.getElementById('userList').innerHTML = userListHTML;
+        }
+    </script>
+</body>
+</html>
